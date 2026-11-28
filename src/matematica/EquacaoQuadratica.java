@@ -6,7 +6,7 @@ public class EquacaoQuadratica {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("========== FÓRMULA RESOLUTIVA DE EQUAÇÃO QUADRÁTICA ==========");
-        System.out.println("AX² + Bx + C = 0")
+        System.out.println("AX² + Bx + C = 0");
 
         while (true) {
             System.out.println("Digite uma opção");
@@ -37,7 +37,7 @@ public class EquacaoQuadratica {
                     } else if (delta == 0) {
                         double raiz1e2 = - b / (2 * a);
                         System.out.printf("Delta = %.2f%n", delta);
-                        System.out.printf("Raiz 1 e 2 = %.2f", raiz1e2);
+                        System.out.printf("Raiz 1 e 2 = %.2f%n", raiz1e2);
                     } else {
                         double raiz1 = (- b + Math.sqrt(delta)) / (2 * a);
                         double raiz2 = (- b - Math.sqrt(delta)) / (2 * a);
