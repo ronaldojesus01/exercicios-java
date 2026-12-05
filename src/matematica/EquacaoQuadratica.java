@@ -1,58 +1,61 @@
 package matematica;
 import java.util.Scanner;
+import java.util.HashMap; import java.util.Map;
 
 public class EquacaoQuadratica {
-    static void main() {
-        Scanner scanner = new Scanner(System.in);
+    // 1. Pedir os coeficientes da equação quadrática ao usuário
+    public static Map<String, Object> pedirCoeficientes() {
+        Scanner scan = new Scanner(System.in);
 
-        System.out.println("========== FÓRMULA RESOLUTIVA DE EQUAÇÃO QUADRÁTICA ==========");
-        System.out.println("AX² + Bx + C = 0");
+        System.out.println("Digite os coeficientes abaixo");
 
-        while (true) {
-            System.out.println("Digite uma opção");
-            System.out.printf("1 - DIGITAR COEFICIENTES%n2 - SAIR%nDIGITAR AQUI: ");
-            int opcao = scanner.nextInt();
-            scanner.nextLine();
+        System.out.print("A = ");
+        double coeficienteA = scan.nextDouble();
 
-            if (opcao == 1) {
-                System.out.println("Digite os coeficientes A, B e C abaixo. Estrutura básica ax² + bx + c = 0");
+        System.out.print("B = ");
+        double coeficienteB = scan.nextDouble();
 
-                System.out.print("A = ");
-                double a = scanner.nextDouble();
+        System.out.print("C = ");
+        double coeficienteC = scan.nextDouble();
 
-                if (a == 0) {
-                    System.out.println("A equação não é do 2º grau, pois A = 0");
-                } else {
-                    System.out.print("B = ");
-                    double b = scanner.nextDouble();
+        Map<String, Object> coef = new HashMap<>();
+        coef.put("valorCoefA", coeficienteA);
+        coef.put("valorCoefB", coeficienteB);
+        coef.put("valorCoefC", coeficienteC);
 
-                    System.out.print("C = ");
-                    double c = scanner.nextDouble();
+        return coef;
+    }
+    // 2. Fazer os cálculos com os coeficientes
+    public static void calculos(Map<String, Object> coef) {
+        double a = (double) coef.get("valorCoefA");
+        double b = (double) coef.get("valorCoefB");
+        double c = (double) coef.get("valorCoefC");
 
-                    double delta = b * b - 4 * a * c;
+        if (a == 0) {
+            System.out.println("A equação não é do 2º grau, pois A = 0");
+        } else {
+            double delta = b * b - 4 * a * c;
+            if (delta < 0) {
+                System.out.printf("Delta = %.2f%n", delta);
+                System.out.println("A equação não possui raízes no conjunto dos números reais, pois delta é nme que zero.");
+            } else if (delta == 0) {
+                double raiz1E2 = -b / (2 * a);
+                System.out.printf("Delta = %.2f%n", delta);
+                System.out.printf("Raiz 1 e 2 = %.2f%n", raiz1E2);
+            } else {
+                double raiz1 = (-b + Math.sqrt(delta)) / (2 * a);
+                double raiz2 = (-b - Math.sqrt(delta)) / (2 * a);
 
-                    if (delta < 0) {
-                        System.out.printf("Delta = %.2f%n", delta);
-                        System.out.println("A equação não possui raízes reais, pois delta é menor que zero!");
-                    } else if (delta == 0) {
-                        double raiz1e2 = - b / (2 * a);
-                        System.out.printf("Delta = %.2f%n", delta);
-                        System.out.printf("Raiz 1 e 2 = %.2f%n", raiz1e2);
-                    } else {
-                        double raiz1 = (- b + Math.sqrt(delta)) / (2 * a);
-                        double raiz2 = (- b - Math.sqrt(delta)) / (2 * a);
-                        System.out.printf("Delta = %.2f%n", delta);
-                        System.out.printf("Raiz 1 = %.2f%n", raiz1);
-                        System.out.printf("Raiz 2 = %.2f%n", raiz2);
-                    }
-                }
-            }
-            else {
-                System.out.printf("Saindo...%nPrograma encerrado!");
-                scanner.close();
-                break;
+                System.out.printf("Delta = %.2f%n", delta);
+                System.out.printf("Raiz 1 = %.2f%n", raiz1);
+                System.out.printf("Raiz 2 = %.2f%n", raiz2);
             }
         }
+    }
+    // 4. Método principal
+    public static void main(String[] args) {
+        Map<String, Object> raizes = pedirCoeficientes();
+        calculos(raizes);
 
     }
 }
