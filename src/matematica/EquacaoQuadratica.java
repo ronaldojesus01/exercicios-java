@@ -54,8 +54,22 @@ public class EquacaoQuadratica {
     }
     // 4. Método principal
     public static void main(String[] args) {
-        Map<String, Object> raizes = pedirCoeficientes();
-        calculos(raizes);
+        Scanner scan = new Scanner(System.in);
+        while (true) {
+            System.out.println("Escolha um opção abaixo");
+            System.out.printf("1 - Continuar%n2 - Sair%n DIGITE AQUI: ");
+            int opcao = scan.nextInt();
+
+            if (opcao == 1) {
+                Map<String, Object> raizes = pedirCoeficientes();
+                calculos(raizes);
+            } else if (opcao == 2) {
+                break;
+            } else {
+                System.out.println("Opção inválida!");
+            }
+        }
+
 
     }
 }
